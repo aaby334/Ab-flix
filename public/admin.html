@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07070d">
+<title>Admin — Glassflix</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+
+<!-- Login -->
+<section id="loginView" class="login glass" hidden>
+  <h1>Panel Admin</h1>
+  <p>Masukkan password admin untuk melanjutkan.</p>
+  <form id="loginForm">
+    <div class="field"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required></div>
+    <button class="btn primary" style="width:100%" type="submit">Masuk</button>
+    <div id="loginErr" class="hint bad" style="margin-top:12px"></div>
+  </form>
+</section>
+
+<!-- Dashboard -->
+<div id="dash" hidden>
+  <header class="nav glass">
+    <a class="brand" href="/"><i></i><span>Admin</span></a>
+    <div style="flex:1"></div>
+    <a class="navlink" href="/" target="_blank">Lihat situs</a>
+    <button class="btn sm" id="logout">Keluar</button>
+  </header>
+
+  <main class="wrap">
+    <div id="dbWarn"></div>
+    <div class="tabs glass">
+      <button class="tab on" data-t="films">Film</button>
+      <button class="tab" data-t="settings">Pengaturan</button>
+    </div>
+
+    <section id="tFilms">
+      <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+        <button class="btn primary" id="add">+ Tambah film</button>
+        <label class="search" style="max-width:320px"><input id="fq" type="search" placeholder="Cari di daftar…"></label>
+      </div>
+      <div id="list" class="list"></div>
+    </section>
+
+    <section id="tSettings" hidden>
+      <form id="setForm" class="glass" style="padding:24px;max-width:640px">
+        <div class="field"><label>Nama situs</label><input id="sName" maxlength="40"></div>
+        <div class="field"><label>Tagline</label><input id="sTag" maxlength="140"></div>
+        <div class="field"><label>Warna aksen</label><input id="sAcc" type="color"></div>
+        <div class="field"><label>Pengumuman (kosongkan untuk menyembunyikan)</label><input id="sAnn" maxlength="240"></div>
+        <div class="field"><label>Teks footer</label><input id="sFoot" maxlength="160"></div>
+        <button class="btn primary" type="submit">Simpan pengaturan</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- Form film -->
+<div id="modal" class="modal">
+  <form id="filmForm" class="sheet glass">
+    <h2 id="mTitle">Tambah film</h2>
+    <div class="field"><label>Judul *</label><input id="fTitle" required maxlength="160"></div>
+    <div class="field">
+      <label>Link Google Drive video *</label>
+      <input id="fDrive" placeholder="https://drive.google.com/file/d/…/view">
+      <div id="driveHint" class="hint">Pastikan akses file: “Siapa saja yang memiliki link”.</div>
+    </div>
+    <div class="pv" id="pv"></div>
+    <button type="button" class="btn sm" id="testBtn" style="margin-bottom:14px">Pratinjau video</button>
+    <div class="field"><label>Deskripsi</label><textarea id="fDesc" maxlength="2000"></textarea></div>
+    <div class="three">
+      <div class="field"><label>Tahun</label><input id="fYear" maxlength="10"></div>
+      <div class="field"><label>Rating usia</label><input id="fRating" placeholder="13+" maxlength="12"></div>
+      <div class="field"><label>Durasi</label><input id="fDur" placeholder="1j 45m" maxlength="20"></div>
+    </div>
+    <div class="field"><label>Genre (pisahkan dengan koma)</label><input id="fGenre" placeholder="Aksi, Drama" maxlength="120"></div>
+    <div class="field"><label>URL poster (opsional)</label><input id="fPoster" placeholder="https://…"></div>
+    <div class="field"><label>URL backdrop lebar untuk hero (opsional)</label><input id="fBack" placeholder="https://…"></div>
+    <div class="two">
+      <label class="field" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="fPub" style="width:auto"> Tampilkan di situs</label>
+      <label class="field" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="fFeat" style="width:auto"> Jadikan film utama (hero)</label>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn" id="cancel">Batal</button>
+      <button type="submit" class="btn primary">Simpan</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" class="toast glass"></div>
+<script src="/admin.js"></script>
+</body>
+</html>

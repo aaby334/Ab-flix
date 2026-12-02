@@ -1,0 +1,7 @@
+{
+  "name": "glassflix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website streaming film dengan sumber Google Drive, panel admin, tema iOS liquid glass",
+  "engines": { "node": ">=18" }
+}
